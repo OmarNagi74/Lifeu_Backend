@@ -35,17 +35,19 @@ When running locally (default in this project):
 ---
 
 ## 🔐 Authentication (JWT)
-1. Login: 
-   - `POST /api/Auth/login`
-2. Use the returned token:
-   - Header: `Authorization: Bearer <token>`
+### Login
+- `POST /api/Auth/login`
+
+### Use token
+Header:
+- `Authorization: Bearer <token>`
 
 > Swagger UI is configured with a **Bearer** security scheme.
 
 ---
 
 ## 🗄️ Database (PostgreSQL)
-The project is configured to run with PostgreSQL.
+This project uses PostgreSQL via EF Core.
 
 ### Connection string (edit if needed)
 `src/StudyApp.API/appsettings.json`
@@ -58,6 +60,85 @@ The project is configured to run with PostgreSQL.
 }
 ```
 
+### DB Diagram (ERD - conceptual)
+> Based on the entity sets used by EF Core migrations/seed.
+
+```mermaid
+erDiagram
+    USERS {
+      int Id PK
+      string Username
+      string Email
+      string PasswordHash
+      string Role
+    }
+
+    CLASSES {
+      int Id PK
+      string Name
+      string TimeRange
+      string DayOfWeek
+      string Type
+      int UserId FK
+    }
+
+    NOTES {
+      int Id PK
+      string Title
+      string Content
+      string CourseName
+      date dateCreated
+      int UserId FK
+    }
+
+    RESOURCES {
+      int Id PK
+      string Title
+      string Url
+      string Category
+      string Notes
+      string CourseName
+      date dateAdded
+      int UserId FK
+    }
+
+    TASKS {
+      int Id PK
+      string Title
+      string Description
+      date DueDate
+      bool IsCompleted
+      int UserId FK
+    }
+
+    GRADES {
+      int Id PK
+      string CourseName
+      string GradeLetter
+      int CreditHours
+      string Term
+      int UserId FK
+    }
+
+    TRANSACTIONS {
+      int Id PK
+      string Title
+      decimal Amount
+      string Category
+      string DateText
+      timestamp Timestamp
+      int UserId FK
+    }
+
+    USERS ||--o{ CLASSES : owns
+    USERS ||--o{ NOTES : owns
+    USERS ||--o{ RESOURCES : owns
+    USERS ||--o{ TASKS : owns
+    USERS ||--o{ GRADES : owns
+    USERS ||--o{ TRANSACTIONS : owns
+```
+
+### How migrations/seed work
 On startup, EF Core will:
 - apply migrations (if needed)
 - seed baseline users/content
@@ -84,8 +165,24 @@ http://localhost:5001/
 
 ---
 
+## 🧪 Architecture Diagram
+```mermaid
+flowchart LR
+  A[Client (Android/Web/Postman)] -->|HTTP + JWT| B[StudyApp.API
+Controllers]
+  B --> C[StudyApp.Application
+Services + DTOs]
+  C --> D[StudyApp.Domain
+Entities + Interfaces]
+  C --> E[StudyApp.Infrastructure
+EF Core + Repositories + Security]
+  E -->|SQL| F[(PostgreSQL)]
+```
+
+---
+
 ## 🧪 Quick API Test (example)
-1) Login:
+### 1) Login
 
 ```bash
 curl -sS -X POST http://localhost:5001/api/Auth/login \
@@ -93,7 +190,7 @@ curl -sS -X POST http://localhost:5001/api/Auth/login \
   -d '{"usernameOrEmail":"student","password":"Student123!"}'
 ```
 
-2) Call an authenticated endpoint (example):
+### 2) Call an authenticated endpoint (example)
 
 ```bash
 TOKEN=<paste-token>
