@@ -1,0 +1,95 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {
+      "StudyApp.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v8.0",
+        "compile": {
+          "bin/placeholder/StudyApp.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/StudyApp.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "StudyApp.Domain/1.0.0": {
+      "type": "project",
+      "path": "../StudyApp.Domain/StudyApp.Domain.csproj",
+      "msbuildProject": "../StudyApp.Domain/StudyApp.Domain.csproj"
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "StudyApp.Domain >= 1.0.0"
+    ]
+  },
+  "packageFolders": {
+    "/Users/omarnagi/.nuget/packages/": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
+      "projectName": "StudyApp.Application",
+      "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
+      "packagesPath": "/Users/omarnagi/.nuget/packages/",
+      "outputPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "/Users/omarnagi/.nuget/NuGet/NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "sources": {
+        "/usr/local/share/dotnet/library-packs": {},
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {
+            "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
+              "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj"
+            }
+          }
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      }
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.422/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}
