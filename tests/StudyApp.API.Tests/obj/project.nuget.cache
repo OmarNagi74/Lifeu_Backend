@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "Fpvg7kE11zU=",
+  "dgSpecHash": "ujb0gqkNS+8=",
   "success": true,
-  "projectFilePath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
+  "projectFilePath": "/Users/omarnagi/Desktop/depi2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
   "expectedPackageFiles": [
     "/Users/omarnagi/.nuget/packages/coverlet.collector/6.0.0/coverlet.collector.6.0.0.nupkg.sha512",
     "/Users/omarnagi/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/8.0.4/microsoft.aspnetcore.authentication.jwtbearer.8.0.4.nupkg.sha512",

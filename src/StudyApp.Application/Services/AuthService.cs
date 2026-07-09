@@ -71,12 +71,13 @@ public class AuthService : IAuthService
 
     public async Task<AuthResponseDto> LoginAsync(LoginDto dto)
     {
-        if (string.IsNullOrWhiteSpace(dto.Identifier) || string.IsNullOrWhiteSpace(dto.Password))
+        var effectiveIdentifier = dto.EffectiveIdentifier;
+        if (string.IsNullOrWhiteSpace(effectiveIdentifier) || string.IsNullOrWhiteSpace(dto.Password))
         {
             throw new ArgumentException("Username/Email and Password are required.");
         }
 
-        var lowerIdentifier = dto.Identifier.Trim().ToLower();
+        var lowerIdentifier = effectiveIdentifier.Trim().ToLower();
 
         // Search by username or email (null-safe checks)
         var users = await _userRepo.GetAsync(u =>
@@ -97,6 +98,42 @@ public class AuthService : IAuthService
         }
 
         // Generate token
+        var token = _tokenService.GenerateJwtToken(user);
+
+        return new AuthResponseDto
+        {
+            Token = token,
+            Username = user.Username,
+            Email = user.Email,
+            Role = user.Role,
+            ExpiresAt = DateTime.UtcNow.AddDays(1)
+        };
+    }
+
+    public async Task<AuthResponseDto> GoogleLoginAsync(GoogleLoginDto dto)
+    {
+        if (string.IsNullOrWhiteSpace(dto.Email))
+        {
+            throw new ArgumentException("Email is required for Google login.");
+        }
+
+        var lowerEmail = dto.Email.Trim().ToLower();
+        var users = await _userRepo.GetAsync(u => u.Email != null && u.Email.ToLower() == lowerEmail);
+        var user = users.FirstOrDefault();
+
+        if (user == null)
+        {
+            // Create a new user for Google login
+            user = new ApplicationUser
+            {
+                Username = dto.Name ?? lowerEmail.Split('@')[0],
+                Email = lowerEmail,
+                PasswordHash = "GOOGLE_AUTH", // Marker for Google auth
+                Role = "User"
+            };
+            user = await _userRepo.AddAsync(user);
+        }
+
         var token = _tokenService.GenerateJwtToken(user);
 
         return new AuthResponseDto

@@ -15,6 +15,8 @@ public class StudyDbContext : DbContext
     public DbSet<StudyNote> Notes => Set<StudyNote>();
     public DbSet<CourseGrade> Grades => Set<CourseGrade>();
     public DbSet<StudyResource> Resources => Set<StudyResource>();
+    public DbSet<Subject> Subjects => Set<Subject>();
+    public DbSet<Exam> Exams => Set<Exam>();
     public DbSet<ApplicationUser> Users => Set<ApplicationUser>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -66,6 +68,26 @@ public class StudyDbContext : DbContext
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
             entity.Property(e => e.Url).IsRequired();
+        });
+
+        // Subjects
+        modelBuilder.Entity<Subject>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Name).IsRequired().HasMaxLength(150);
+            entity.Property(e => e.Code).HasMaxLength(50);
+            entity.Property(e => e.Color).HasMaxLength(20);
+        });
+
+        // Exams
+        modelBuilder.Entity<Exam>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Title).IsRequired().HasMaxLength(200);
+            entity.Property(e => e.Location).HasMaxLength(200);
+            entity.Property(e => e.Notes);
+            // Subject relationship is optional
+            entity.HasOne<Subject>().WithMany().HasForeignKey(e => e.SubjectId).OnDelete(DeleteBehavior.SetNull);
         });
     }
 }

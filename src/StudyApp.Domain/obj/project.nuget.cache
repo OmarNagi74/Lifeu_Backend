@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "T2aDaYqZJUM=",
+  "dgSpecHash": "M6niVkMuTIc=",
   "success": true,
-  "projectFilePath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
+  "projectFilePath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
   "expectedPackageFiles": [],
   "logs": []
 }

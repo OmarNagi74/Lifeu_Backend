@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudyApp.Application.DTOs;
 using StudyApp.Application.Interfaces;
 
 namespace StudyApp.API.Controllers;
 
+[Authorize]
 public class NotesController : ApiControllerBase
 {
     private readonly IStudyService _studyService;
@@ -54,5 +56,13 @@ public class NotesController : ApiControllerBase
     {
         await _studyService.DeleteNoteAsync(id);
         return NoContent();
+    }
+
+    [HttpGet("course/{courseName}")]
+    public async Task<ActionResult<IReadOnlyList<StudyNoteDto>>> GetNotesByCourse(string courseName)
+    {
+        var notes = await _studyService.GetAllNotesAsync();
+        var filtered = notes.Where(n => string.Equals(n.CourseName, courseName, StringComparison.OrdinalIgnoreCase)).ToList();
+        return Ok(filtered);
     }
 }

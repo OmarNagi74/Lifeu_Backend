@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "m76JfezNB5I=",
+  "dgSpecHash": "T7qWTfSbHN4=",
   "success": true,
-  "projectFilePath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.API/StudyApp.API.csproj",
+  "projectFilePath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.API/StudyApp.API.csproj",
   "expectedPackageFiles": [
     "/Users/omarnagi/.nuget/packages/humanizer.core/2.14.1/humanizer.core.2.14.1.nupkg.sha512",
     "/Users/omarnagi/.nuget/packages/microsoft.aspnetcore.authentication.jwtbearer/8.0.4/microsoft.aspnetcore.authentication.jwtbearer.8.0.4.nupkg.sha512",

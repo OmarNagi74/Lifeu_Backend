@@ -8513,11 +8513,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
+      "projectUniqueName": "/Users/omarnagi/Desktop/depi2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
       "projectName": "StudyApp.API.Tests",
-      "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
+      "projectPath": "/Users/omarnagi/Desktop/depi2/backend/tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj",
       "packagesPath": "/Users/omarnagi/.nuget/packages/",
-      "outputPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/tests/StudyApp.API.Tests/obj/",
+      "outputPath": "/Users/omarnagi/Desktop/depi2/backend/tests/StudyApp.API.Tests/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/omarnagi/.nuget/NuGet/NuGet.Config"
@@ -8533,8 +8533,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.API/StudyApp.API.csproj": {
-              "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.API/StudyApp.API.csproj"
+            "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.API/StudyApp.API.csproj": {
+              "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.API/StudyApp.API.csproj"
             }
           }
         }

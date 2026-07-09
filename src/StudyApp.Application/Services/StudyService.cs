@@ -13,6 +13,8 @@ public class StudyService : IStudyService
     private readonly IGenericRepository<StudyNote> _noteRepo;
     private readonly IGenericRepository<CourseGrade> _gradeRepo;
     private readonly IGenericRepository<StudyResource> _resourceRepo;
+    private readonly IGenericRepository<Subject> _subjectRepo;
+    private readonly IGenericRepository<Exam> _examRepo;
 
     public StudyService(
         IGenericRepository<StudyTask> taskRepo,
@@ -20,7 +22,9 @@ public class StudyService : IStudyService
         IGenericRepository<FinanceTransaction> transactionRepo,
         IGenericRepository<StudyNote> noteRepo,
         IGenericRepository<CourseGrade> gradeRepo,
-        IGenericRepository<StudyResource> resourceRepo)
+        IGenericRepository<StudyResource> resourceRepo,
+        IGenericRepository<Subject> subjectRepo,
+        IGenericRepository<Exam> examRepo)
     {
         _taskRepo = taskRepo;
         _classRepo = classRepo;
@@ -28,6 +32,8 @@ public class StudyService : IStudyService
         _noteRepo = noteRepo;
         _gradeRepo = gradeRepo;
         _resourceRepo = resourceRepo;
+        _subjectRepo = subjectRepo;
+        _examRepo = examRepo;
     }
 
     #region Tasks Use Cases
@@ -490,4 +496,161 @@ public class StudyService : IStudyService
     }
 
     #endregion
+
+    #region Subjects Use Cases
+
+    public async Task<IReadOnlyList<SubjectDto>> GetAllSubjectsAsync()
+    {
+        var subjects = await _subjectRepo.GetAllAsync();
+        return subjects.Select(s => new SubjectDto
+        {
+            Id = s.Id,
+            Name = s.Name,
+            Code = s.Code,
+            Color = s.Color,
+            Icon = s.Icon
+        }).ToList();
+    }
+
+    public async Task<SubjectDto?> GetSubjectByIdAsync(int id)
+    {
+        var s = await _subjectRepo.GetByIdAsync(id);
+        if (s == null) return null;
+        return new SubjectDto
+        {
+            Id = s.Id,
+            Name = s.Name,
+            Code = s.Code,
+            Color = s.Color,
+            Icon = s.Icon
+        };
+    }
+
+    public async Task<SubjectDto> CreateSubjectAsync(CreateSubjectDto dto)
+    {
+        var entity = new Subject
+        {
+            Name = dto.Name,
+            Code = dto.Code,
+            Color = dto.Color,
+            Icon = dto.Icon
+        };
+        var created = await _subjectRepo.AddAsync(entity);
+        return new SubjectDto
+        {
+            Id = created.Id,
+            Name = created.Name,
+            Code = created.Code,
+            Color = created.Color,
+            Icon = created.Icon
+        };
+    }
+
+    public async Task UpdateSubjectAsync(int id, SubjectDto dto)
+    {
+        var entity = await _subjectRepo.GetByIdAsync(id);
+        if (entity == null) throw new KeyNotFoundException($"Subject with ID {id} not found.");
+
+        entity.Name = dto.Name;
+        entity.Code = dto.Code;
+        entity.Color = dto.Color;
+        entity.Icon = dto.Icon;
+        entity.UpdatedAt = DateTime.UtcNow;
+
+        await _subjectRepo.UpdateAsync(entity);
+    }
+
+    public async Task DeleteSubjectAsync(int id)
+    {
+        var entity = await _subjectRepo.GetByIdAsync(id);
+        if (entity != null)
+        {
+            await _subjectRepo.DeleteAsync(entity);
+        }
+    }
+
+
+    #endregion
+
+    #region Exams Use Cases
+
+    public async Task<IReadOnlyList<ExamDto>> GetAllExamsAsync()
+
+
+    {
+        var exams = await _examRepo.GetAllAsync();
+        return exams.Select(e => new ExamDto
+        {
+            Id = e.Id,
+            Title = e.Title,
+            ExamDate = e.ExamDate,
+            Location = e.Location,
+            SubjectId = e.SubjectId,
+            Notes = e.Notes
+        }).ToList();
+    }
+
+    public async Task<ExamDto?> GetExamByIdAsync(int id)
+    {
+        var e = await _examRepo.GetByIdAsync(id);
+        if (e == null) return null;
+        return new ExamDto
+        {
+            Id = e.Id,
+            Title = e.Title,
+            ExamDate = e.ExamDate,
+            Location = e.Location,
+            SubjectId = e.SubjectId,
+            Notes = e.Notes
+        };
+    }
+
+    public async Task<ExamDto> CreateExamAsync(CreateExamDto dto)
+    {
+        var entity = new Exam
+        {
+            Title = dto.Title,
+            ExamDate = dto.ExamDate,
+            Location = dto.Location,
+            SubjectId = dto.SubjectId,
+            Notes = dto.Notes
+        };
+        var created = await _examRepo.AddAsync(entity);
+        return new ExamDto
+        {
+            Id = created.Id,
+            Title = created.Title,
+            ExamDate = created.ExamDate,
+            Location = created.Location,
+            SubjectId = created.SubjectId,
+            Notes = created.Notes
+        };
+    }
+
+    public async Task UpdateExamAsync(int id, ExamDto dto)
+    {
+        var entity = await _examRepo.GetByIdAsync(id);
+        if (entity == null) throw new KeyNotFoundException($"Exam with ID {id} not found.");
+
+        entity.Title = dto.Title;
+        entity.ExamDate = dto.ExamDate;
+        entity.Location = dto.Location;
+        entity.SubjectId = dto.SubjectId;
+        entity.Notes = dto.Notes;
+        entity.UpdatedAt = DateTime.UtcNow;
+
+        await _examRepo.UpdateAsync(entity);
+    }
+
+    public async Task DeleteExamAsync(int id)
+    {
+        var entity = await _examRepo.GetByIdAsync(id);
+        if (entity != null)
+        {
+            await _examRepo.DeleteAsync(entity);
+        }
+    }
+
+    #endregion
 }
+

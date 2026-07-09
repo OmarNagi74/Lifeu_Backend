@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudyApp.Application.DTOs;
 using StudyApp.Application.Interfaces;
 
 namespace StudyApp.API.Controllers;
 
+[Authorize]
 public class TransactionsController : ApiControllerBase
 {
     private readonly IStudyService _studyService;
@@ -54,5 +56,13 @@ public class TransactionsController : ApiControllerBase
     {
         await _studyService.DeleteTransactionAsync(id);
         return NoContent();
+    }
+
+    [HttpGet("category/{category}")]
+    public async Task<ActionResult<IReadOnlyList<FinanceTransactionDto>>> GetTransactionsByCategory(string category)
+    {
+        var transactions = await _studyService.GetAllTransactionsAsync();
+        var filtered = transactions.Where(t => string.Equals(t.Category, category, StringComparison.OrdinalIgnoreCase)).ToList();
+        return Ok(filtered);
     }
 }

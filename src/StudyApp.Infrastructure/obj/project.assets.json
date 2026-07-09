@@ -2530,11 +2530,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Infrastructure/StudyApp.Infrastructure.csproj",
+      "projectUniqueName": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Infrastructure/StudyApp.Infrastructure.csproj",
       "projectName": "StudyApp.Infrastructure",
-      "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Infrastructure/StudyApp.Infrastructure.csproj",
+      "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Infrastructure/StudyApp.Infrastructure.csproj",
       "packagesPath": "/Users/omarnagi/.nuget/packages/",
-      "outputPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Infrastructure/obj/",
+      "outputPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Infrastructure/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/omarnagi/.nuget/NuGet/NuGet.Config"
@@ -2550,11 +2550,11 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj": {
-              "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj"
+            "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Application/StudyApp.Application.csproj": {
+              "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Application/StudyApp.Application.csproj"
             },
-            "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
-              "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj"
+            "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
+              "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj"
             }
           }
         }

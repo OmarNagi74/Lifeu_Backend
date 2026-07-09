@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudyApp.Application.DTOs;
 using StudyApp.Application.Interfaces;
 
 namespace StudyApp.API.Controllers;
 
+[Authorize]
 public class ClassesController : ApiControllerBase
 {
     private readonly IStudyService _studyService;
@@ -54,5 +56,13 @@ public class ClassesController : ApiControllerBase
     {
         await _studyService.DeleteClassAsync(id);
         return NoContent();
+    }
+
+    [HttpGet("day/{dayOfWeek}")]
+    public async Task<ActionResult<IReadOnlyList<ClassEventDto>>> GetClassesByDay(string dayOfWeek)
+    {
+        var classes = await _studyService.GetAllClassesAsync();
+        var filtered = classes.Where(c => string.Equals(c.DayOfWeek, dayOfWeek, StringComparison.OrdinalIgnoreCase)).ToList();
+        return Ok(filtered);
     }
 }

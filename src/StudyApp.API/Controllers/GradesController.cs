@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using StudyApp.Application.DTOs;
 using StudyApp.Application.Interfaces;
 
 namespace StudyApp.API.Controllers;
 
+[Authorize]
 public class GradesController : ApiControllerBase
 {
     private readonly IStudyService _studyService;
@@ -54,5 +56,13 @@ public class GradesController : ApiControllerBase
     {
         await _studyService.DeleteGradeAsync(id);
         return NoContent();
+    }
+
+    [HttpGet("term/{term}")]
+    public async Task<ActionResult<IReadOnlyList<CourseGradeDto>>> GetGradesByTerm(string term)
+    {
+        var grades = await _studyService.GetAllGradesAsync();
+        var filtered = grades.Where(g => string.Equals(g.Term, term, StringComparison.OrdinalIgnoreCase)).ToList();
+        return Ok(filtered);
     }
 }

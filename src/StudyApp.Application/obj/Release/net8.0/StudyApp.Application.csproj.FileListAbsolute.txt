@@ -1,0 +1,16 @@
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/bin/Release/net8.0/StudyApp.Application.deps.json
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/bin/Release/net8.0/StudyApp.Application.dll
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/bin/Release/net8.0/StudyApp.Application.pdb
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/bin/Release/net8.0/StudyApp.Domain.dll
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/bin/Release/net8.0/StudyApp.Domain.pdb
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.csproj.AssemblyReference.cache
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.GeneratedMSBuildEditorConfig.editorconfig
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.AssemblyInfoInputs.cache
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.AssemblyInfo.cs
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.csproj.CoreCompileInputs.cache
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.sourcelink.json
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.E5975294.Up2Date
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.dll
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/refint/StudyApp.Application.dll
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/StudyApp.Application.pdb
+/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/Release/net8.0/ref/StudyApp.Application.dll

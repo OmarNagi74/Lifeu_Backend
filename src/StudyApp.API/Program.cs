@@ -12,7 +12,12 @@ using StudyApp.Infrastructure.Security;
 var builder = WebApplication.CreateBuilder(args);
 
 // Bind to all interfaces so the API is reachable from Android devices and emulators on the network.
-builder.WebHost.UseUrls("http://0.0.0.0:5000");
+// Respect --urls / ASPNETCORE_URLS if provided, but avoid inheriting the stale launchSettings port when an explicit override is present.
+var configuredUrls = builder.Configuration["ASPNETCORE_URLS"];
+var requestedUrls = string.IsNullOrWhiteSpace(configuredUrls)
+    ? "http://0.0.0.0:5000"
+    : configuredUrls;
+builder.WebHost.UseUrls(requestedUrls);
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -63,10 +68,14 @@ builder.Services.AddCors(options =>
 // Setup Database Configuration (PostgreSQL default with a fallback to In-Memory for testing)
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
                        ?? "Host=localhost;Port=5432;Database=StudyCompanionDb;Username=postgres;Password=YourStrong!Passw0rd";
+var forceInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase");
+var useInMemory = forceInMemory ||
+                  builder.Environment.IsDevelopment() ||
+                  (string.IsNullOrWhiteSpace(connectionString) || connectionString.Contains("localhost", StringComparison.OrdinalIgnoreCase) || connectionString.Contains("127.0.0.1", StringComparison.OrdinalIgnoreCase));
 
 builder.Services.AddDbContext<StudyDbContext>(options =>
 {
-    if (connectionString.Contains("InMemory", StringComparison.OrdinalIgnoreCase))
+    if (useInMemory || connectionString.Contains("InMemory", StringComparison.OrdinalIgnoreCase))
     {
         options.UseInMemoryDatabase("StudyCompanionDb");
     }

@@ -114,6 +114,25 @@ public static class StudyDbContextSeed
                 );
             }
 
+            // Seed Subjects
+            if (!await context.Set<Subject>().AnyAsync())
+            {
+                context.Set<Subject>().AddRange(
+                    new Subject { Name = "Calculus", Code = "MATH101", Color = "#FF7043", UserId = studentUserId },
+                    new Subject { Name = "Biology", Code = "BIO201", Color = "#29B6F6", UserId = studentUserId },
+                    new Subject { Name = "History", Code = "HIST110", Color = "#9CCC65", UserId = studentUserId }
+                );
+            }
+
+            // Seed Exams
+            if (!await context.Set<Exam>().AnyAsync())
+            {
+                context.Set<Exam>().AddRange(
+                    new Exam { Title = "Calculus Midterm", ExamDate = DateTime.UtcNow.AddDays(10), Location = "Building A - Room 101", SubjectId = 1, Notes = "Covers chapters 1-6", UserId = studentUserId },
+                    new Exam { Title = "Biology Lab Final", ExamDate = DateTime.UtcNow.AddDays(20), Location = "Lab 3", SubjectId = 2, Notes = "Practical exam", UserId = studentUserId }
+                );
+            }
+
             await context.SaveChangesAsync();
         }
         catch (Exception)

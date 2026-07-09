@@ -32,11 +32,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
+      "projectUniqueName": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
       "projectName": "StudyApp.Application",
-      "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
+      "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Application/StudyApp.Application.csproj",
       "packagesPath": "/Users/omarnagi/.nuget/packages/",
-      "outputPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Application/obj/",
+      "outputPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Application/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/omarnagi/.nuget/NuGet/NuGet.Config"
@@ -52,8 +52,8 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
-              "projectPath": "/Users/omarnagi/Desktop/DEPI/life-u-2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj"
+            "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
+              "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj"
             }
           }
         }

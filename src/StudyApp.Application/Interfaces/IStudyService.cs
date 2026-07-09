@@ -45,4 +45,18 @@ public interface IStudyService
     Task<StudyResourceDto> CreateResourceAsync(CreateStudyResourceDto dto);
     Task UpdateResourceAsync(int id, StudyResourceDto dto);
     Task DeleteResourceAsync(int id);
+
+    // Subjects
+    Task<IReadOnlyList<SubjectDto>> GetAllSubjectsAsync();
+    Task<SubjectDto?> GetSubjectByIdAsync(int id);
+    Task<SubjectDto> CreateSubjectAsync(CreateSubjectDto dto);
+    Task UpdateSubjectAsync(int id, SubjectDto dto);
+    Task DeleteSubjectAsync(int id);
+
+    // Exams
+    Task<IReadOnlyList<ExamDto>> GetAllExamsAsync();
+    Task<ExamDto?> GetExamByIdAsync(int id);
+    Task<ExamDto> CreateExamAsync(CreateExamDto dto);
+    Task UpdateExamAsync(int id, ExamDto dto);
+    Task DeleteExamAsync(int id);
 }
