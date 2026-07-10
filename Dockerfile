@@ -8,6 +8,7 @@ COPY src/StudyApp.Domain/StudyApp.Domain.csproj src/StudyApp.Domain/
 COPY src/StudyApp.Application/StudyApp.Application.csproj src/StudyApp.Application/
 COPY src/StudyApp.Infrastructure/StudyApp.Infrastructure.csproj src/StudyApp.Infrastructure/
 COPY src/StudyApp.API/StudyApp.API.csproj src/StudyApp.API/
+COPY tests/StudyApp.API.Tests/StudyApp.API.Tests.csproj tests/StudyApp.API.Tests/
 
 # Restore dependencies
 RUN dotnet restore
