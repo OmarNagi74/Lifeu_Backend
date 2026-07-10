@@ -293,6 +293,18 @@ railway.json                 # Railway deployment config
 
 ---
 
+## Team
+
+| Name | Role |
+|------|------|
+| Adham Sayed | Software Engineer |
+| Omar Nagi | Software Engineer |
+| Youssef Atef | Software Engineer |
+| Omar Ahmed | Software Engineer |
+| Adham Elhadad | Software Engineer |
+
+---
+
 <div align="center">
 
 ### Built with ❤️ using .NET 8
