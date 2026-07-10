@@ -83,9 +83,14 @@ if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCas
 }
 
 var forceInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase");
+var isValidPostgres = connectionString.Contains("Host=", StringComparison.OrdinalIgnoreCase) ||
+                      connectionString.Contains("Host =", StringComparison.OrdinalIgnoreCase) ||
+                      connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase);
 var useInMemory = forceInMemory ||
                   builder.Environment.IsDevelopment() ||
-                  (string.IsNullOrWhiteSpace(connectionString) || connectionString.Contains("localhost", StringComparison.OrdinalIgnoreCase) || connectionString.Contains("127.0.0.1", StringComparison.OrdinalIgnoreCase));
+                  !isValidPostgres ||
+                  connectionString.Contains("localhost", StringComparison.OrdinalIgnoreCase) ||
+                  connectionString.Contains("127.0.0.1", StringComparison.OrdinalIgnoreCase);
 
 builder.Services.AddDbContext<StudyDbContext>(options =>
 {
