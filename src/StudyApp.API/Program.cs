@@ -69,23 +69,36 @@ builder.Services.AddCors(options =>
 });
 
 // Setup Database Configuration (PostgreSQL default with a fallback to In-Memory for testing)
-// Railway PostgreSQL plugin injects DATABASE_URL; fall back to ConnectionStrings config, then localhost.
+// Railway PostgreSQL plugin injects DATABASE_URL or ConnectionStrings__DefaultConnection in URI format.
 var railwayDatabaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
 var connectionString = !string.IsNullOrWhiteSpace(railwayDatabaseUrl)
     ? railwayDatabaseUrl
     : builder.Configuration.GetConnectionString("DefaultConnection")
       ?? "Host=localhost;Port=5432;Database=StudyCompanionDb;Username=postgres;Password=YourStrong!Passw0rd";
 
-// Railway DATABASE_URL uses postgres:// scheme; Npgsql needs postgresql://
-if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase))
+// Convert postgres:// or postgresql:// URI to Npgsql ADO.NET format
+if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
+    connectionString.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase))
 {
-    connectionString = connectionString.Replace("postgres://", "postgresql://", StringComparison.OrdinalIgnoreCase);
+    try
+    {
+        var uri = new Uri(connectionString);
+        var userInfo = uri.UserInfo.Split(':');
+        var user = Uri.UnescapeDataString(userInfo[0]);
+        var password = userInfo.Length > 1 ? Uri.UnescapeDataString(userInfo[1]) : "";
+        var host = uri.Host;
+        var dbPort = uri.Port > 0 ? uri.Port : 5432;
+        var database = uri.AbsolutePath.TrimStart('/');
+        connectionString = $"Host={host};Port={dbPort};Database={database};Username={user};Password={password};SSL Mode=Require;Trust Server Certificate=true";
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Failed to parse DATABASE_URL: {ex.Message}. Falling back to InMemory.");
+    }
 }
 
 var forceInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase");
-var isValidPostgres = connectionString.StartsWith("postgresql://", StringComparison.OrdinalIgnoreCase) ||
-                      connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase) ||
-                      connectionString.Contains("Host=", StringComparison.OrdinalIgnoreCase) ||
+var isValidPostgres = connectionString.Contains("Host=", StringComparison.OrdinalIgnoreCase) ||
                       connectionString.Contains("Server=", StringComparison.OrdinalIgnoreCase);
 var useInMemory = forceInMemory ||
                   builder.Environment.IsDevelopment() ||
