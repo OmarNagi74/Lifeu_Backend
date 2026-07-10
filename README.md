@@ -293,27 +293,6 @@ railway.json                 # Railway deployment config
 
 ---
 
-## Test Accounts
-
-| Email | Password |
-|-------|----------|
-| `omarnagi424@gmail.com` | `Student123!` |
-| `omarnagi420@gmail.com` | `Student123!` |
-
----
-
-## Team
-
-| Name | Role |
-|------|------|
-| Adham Sayed | Software Engineer |
-| Omar Nagi | Software Engineer |
-| Youssef Atef | Software Engineer |
-| Omar Ahmed | Software Engineer |
-| Adham Elhadad | Software Engineer |
-
----
-
 <div align="center">
 
 ### Built with ❤️ using .NET 8
