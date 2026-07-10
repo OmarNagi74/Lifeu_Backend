@@ -12,11 +12,14 @@ using StudyApp.Infrastructure.Security;
 var builder = WebApplication.CreateBuilder(args);
 
 // Bind to all interfaces so the API is reachable from Android devices and emulators on the network.
-// Respect --urls / ASPNETCORE_URLS if provided, but avoid inheriting the stale launchSettings port when an explicit override is present.
+// Railway injects a PORT env var; fall back to ASPNETCORE_URLS, then default to port 5000.
+var port = Environment.GetEnvironmentVariable("PORT");
 var configuredUrls = builder.Configuration["ASPNETCORE_URLS"];
-var requestedUrls = string.IsNullOrWhiteSpace(configuredUrls)
-    ? "http://0.0.0.0:5000"
-    : configuredUrls;
+var requestedUrls = !string.IsNullOrWhiteSpace(port)
+    ? $"http://0.0.0.0:{port}"
+    : string.IsNullOrWhiteSpace(configuredUrls)
+        ? "http://0.0.0.0:5000"
+        : configuredUrls;
 builder.WebHost.UseUrls(requestedUrls);
 
 // Add services to the container.

@@ -1,0 +1,14 @@
+**/.git
+**/.vs
+**/.vscode
+**/bin
+**/obj
+**/node_modules
+**/.idea
+**/*.user
+**/*.suo
+**/TestResults
+**/appsettings.Development.json
+**/study_companion.db
+**/quick_api_test.http
+**/TODO.md

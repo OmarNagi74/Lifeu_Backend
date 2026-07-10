@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {}
+    "/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {}
   },
   "projects": {
-    "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
+    "/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
+        "projectUniqueName": "/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
         "projectName": "StudyApp.Domain",
-        "projectPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
+        "projectPath": "/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/StudyApp.Domain.csproj",
         "packagesPath": "/Users/omarnagi/.nuget/packages/",
-        "outputPath": "/Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/obj/",
+        "outputPath": "/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/Users/omarnagi/.nuget/NuGet/NuGet.Config"

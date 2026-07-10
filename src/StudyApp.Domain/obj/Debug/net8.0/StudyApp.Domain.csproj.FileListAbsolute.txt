@@ -22,3 +22,15 @@
 /Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/refint/StudyApp.Domain.dll
 /Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.pdb
 /Users/omarnagi/Desktop/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/ref/StudyApp.Domain.dll
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/bin/Debug/net8.0/StudyApp.Domain.deps.json
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/bin/Debug/net8.0/StudyApp.Domain.dll
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/bin/Debug/net8.0/StudyApp.Domain.pdb
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.GeneratedMSBuildEditorConfig.editorconfig
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.AssemblyInfoInputs.cache
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.AssemblyInfo.cs
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.csproj.CoreCompileInputs.cache
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.sourcelink.json
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.dll
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/refint/StudyApp.Domain.dll
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/StudyApp.Domain.pdb
+/Users/omarnagi/Desktop/repos/depi2/backend/src/StudyApp.Domain/obj/Debug/net8.0/ref/StudyApp.Domain.dll

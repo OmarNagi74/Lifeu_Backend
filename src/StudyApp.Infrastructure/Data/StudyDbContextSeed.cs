@@ -10,14 +10,7 @@ public static class StudyDbContextSeed
     {
         try
         {
-            if (context.Database.IsRelational())
-            {
-                await context.Database.MigrateAsync();
-            }
-            else
-            {
-                await context.Database.EnsureCreatedAsync();
-            }
+            await context.Database.EnsureCreatedAsync();
 
             int studentUserId = 1;
 
