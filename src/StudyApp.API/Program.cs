@@ -69,8 +69,19 @@ builder.Services.AddCors(options =>
 });
 
 // Setup Database Configuration (PostgreSQL default with a fallback to In-Memory for testing)
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-                       ?? "Host=localhost;Port=5432;Database=StudyCompanionDb;Username=postgres;Password=YourStrong!Passw0rd";
+// Railway PostgreSQL plugin injects DATABASE_URL; fall back to ConnectionStrings config, then localhost.
+var railwayDatabaseUrl = Environment.GetEnvironmentVariable("DATABASE_URL");
+var connectionString = !string.IsNullOrWhiteSpace(railwayDatabaseUrl)
+    ? railwayDatabaseUrl
+    : builder.Configuration.GetConnectionString("DefaultConnection")
+      ?? "Host=localhost;Port=5432;Database=StudyCompanionDb;Username=postgres;Password=YourStrong!Passw0rd";
+
+// Railway DATABASE_URL uses postgres:// scheme; Npgsql needs postgresql://
+if (connectionString.StartsWith("postgres://", StringComparison.OrdinalIgnoreCase))
+{
+    connectionString = connectionString.Replace("postgres://", "postgresql://", StringComparison.OrdinalIgnoreCase);
+}
+
 var forceInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase");
 var useInMemory = forceInMemory ||
                   builder.Environment.IsDevelopment() ||

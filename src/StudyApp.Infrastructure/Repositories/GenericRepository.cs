@@ -34,53 +34,25 @@ public class GenericRepository<T> : IGenericRepository<T> where T : BaseEntity
 
     public async Task<IReadOnlyList<T>> GetAsync(Expression<Func<T, bool>> predicate)
     {
-        try
-        {
-            return await _dbContext.Set<T>().Where(predicate).ToListAsync();
-        }
-        catch (Exception)
-        {
-            return Array.Empty<T>();
-        }
+        return await _dbContext.Set<T>().Where(predicate).ToListAsync();
     }
 
     public async Task<T> AddAsync(T entity)
     {
-        try
-        {
-            await _dbContext.Set<T>().AddAsync(entity);
-            await _dbContext.SaveChangesAsync();
-            return entity;
-        }
-        catch (Exception)
-        {
-            return entity;
-        }
+        await _dbContext.Set<T>().AddAsync(entity);
+        await _dbContext.SaveChangesAsync();
+        return entity;
     }
 
     public async Task UpdateAsync(T entity)
     {
-        try
-        {
-            _dbContext.Entry(entity).State = EntityState.Modified;
-            await _dbContext.SaveChangesAsync();
-        }
-        catch (Exception)
-        {
-            // Swallow database issues in local development and keep the API responsive.
-        }
+        _dbContext.Entry(entity).State = EntityState.Modified;
+        await _dbContext.SaveChangesAsync();
     }
 
     public async Task DeleteAsync(T entity)
     {
-        try
-        {
-            _dbContext.Set<T>().Remove(entity);
-            await _dbContext.SaveChangesAsync();
-        }
-        catch (Exception)
-        {
-            // Swallow database issues in local development and keep the API responsive.
-        }
+        _dbContext.Set<T>().Remove(entity);
+        await _dbContext.SaveChangesAsync();
     }
 }
