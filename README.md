@@ -1,4 +1,4 @@
-# 📚 Study Companion Web API
+# Life U Backend API
 
 <div align="center">
 
@@ -6,62 +6,112 @@
 <img src="https://img.shields.io/badge/Swagger-OpenAPI-85EA2D?style=for-the-badge" />
 <img src="https://img.shields.io/badge/PostgreSQL-5112-316192?style=for-the-badge" />
 <img src="https://img.shields.io/badge/JWT-Auth-000000?style=for-the-badge&logo=jwt" />
+<img src="https://img.shields.io/badge/Railway-Deploy-9B00FF?style=for-the-badge" />
+<img src="https://img.shields.io/badge/Docker-Container-2496ED?style=for-the-badge&logo=docker" />
 
 </div>
 
 ---
 
-## ✨ Overview
-Study Companion is a RESTful Web API built with **ASP.NET Core (.NET 8)** following a clean architecture style:
+## Overview
 
-- **API (Controllers + Program)**
-- **Application (Services + DTOs)**
-- **Domain (Entities + Interfaces)**
-- **Infrastructure (EF Core + Repositories + Security)**
+RESTful Web API for the **Life U** Android student companion app. Built with **ASP.NET Core (.NET 8)** following clean architecture:
 
-The API supports:
-- Authentication (JWT)
-- CRUD endpoints for notes, classes, tasks, resources, grades, transactions
-- Swagger UI for easy testing
+- **API** — Controllers, middleware, Swagger, startup
+- **Application** — Business services + DTOs
+- **Domain** — Entities + domain interfaces
+- **Infrastructure** — EF Core + repositories + security
 
 ---
 
-## 🧭 Base URL
-When running locally (default in this project):
+## Live Deployment
 
-- **API:** `http://localhost:5001`
-- **Swagger UI:** `http://localhost:5001/`
-
----
-
-## 🔐 Authentication (JWT)
-### Login
-- `POST /api/Auth/login`
-
-### Use token
-Header:
-- `Authorization: Bearer <token>`
-
-> Swagger UI is configured with a **Bearer** security scheme.
+| Service | URL |
+|---------|-----|
+| **API** | `https://backend-production-85b13.up.railway.app/` |
+| **Swagger UI** | `https://backend-production-85b13.up.railway.app/` |
 
 ---
 
-## 🗄️ Database (PostgreSQL)
-This project uses PostgreSQL via EF Core.
+## Features
 
-### Connection string (edit if needed)
-`src/StudyApp.API/appsettings.json`
+- **JWT Authentication** — Register, login, Google Sign-In, password reset
+- **CRUD Endpoints** — Tasks, classes, notes, grades, resources, transactions, subjects
+- **Google Sign-In** — ID token verification via Google's OAuth2 API
+- **Password Reset** — Email-based OTP verification
+- **PostgreSQL** — Persistent storage with EF Core
+- **Docker** — Containerized deployment on Railway
+- **InMemory Fallback** — Graceful degradation when PostgreSQL is unavailable
 
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Host=localhost;Port=5112;Database=life_u;Username=omarnagi;Password=..."
-  }
-}
+---
+
+## Authentication
+
+### Register
+```bash
+curl -X POST https://backend-production-85b13.up.railway.app/api/Auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"John","email":"john@example.com","password":"Student123!"}'
 ```
 
-### DB Diagram (ERD - conceptual)
-> Based on the entity sets used by EF Core migrations/seed.
+### Login
+```bash
+curl -X POST https://backend-production-85b13.up.railway.app/api/Auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"usernameOrEmail":"john@example.com","password":"Student123!"}'
+```
+
+### Google Sign-In
+```bash
+curl -X POST https://backend-production-85b13.up.railway.app/api/Auth/google-login \
+  -H 'Content-Type: application/json' \
+  -d '{"idToken":"<google_id_token>","email":"john@gmail.com","name":"John"}'
+```
+
+### Use Token
+```bash
+TOKEN=<paste-token>
+curl -X GET https://backend-production-85b13.up.railway.app/api/Auth/profile \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+---
+
+## API Endpoints
+
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/Auth/register` | Create account |
+| POST | `/api/Auth/login` | Email/password login |
+| POST | `/api/Auth/google-login` | Google Sign-In |
+| POST | `/api/Auth/reset-password` | Reset password |
+| GET | `/api/Auth/profile` | Get user profile |
+| PUT | `/api/Auth/profile` | Update profile |
+
+### Data (all require `Authorization: Bearer <token>`)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET/POST | `/api/Tasks` | List / create tasks |
+| PUT/DELETE | `/api/Tasks/{id}` | Update / delete task |
+| GET/POST | `/api/Classes` | List / create classes |
+| DELETE | `/api/Classes/{id}` | Delete class |
+| GET/POST | `/api/Notes` | List / create notes |
+| DELETE | `/api/Notes/{id}` | Delete note |
+| GET/POST | `/api/Grades` | List / create grades |
+| DELETE | `/api/Grades/{id}` | Delete grade |
+| GET/POST | `/api/Resources` | List / create resources |
+| DELETE | `/api/Resources/{id}` | Delete resource |
+| GET/POST | `/api/Transactions` | List / create transactions |
+| DELETE | `/api/Transactions/{id}` | Delete transaction |
+| GET/POST | `/api/Subjects` | List / create subjects |
+| PUT/DELETE | `/api/Subjects/{id}` | Update / delete subject |
+
+---
+
+## Database (PostgreSQL)
+
+### ERD
 
 ```mermaid
 erDiagram
@@ -105,9 +155,10 @@ erDiagram
     TASKS {
       int Id PK
       string Title
-      string Description
-      date DueDate
+      string Priority
       bool IsCompleted
+      string Category
+      string DueDate
       int UserId FK
     }
 
@@ -130,97 +181,136 @@ erDiagram
       int UserId FK
     }
 
+    SUBJECTS {
+      int Id PK
+      string Name
+      string Color
+      string Icon
+      int UserId FK
+    }
+
     USERS ||--o{ CLASSES : owns
     USERS ||--o{ NOTES : owns
     USERS ||--o{ RESOURCES : owns
     USERS ||--o{ TASKS : owns
     USERS ||--o{ GRADES : owns
     USERS ||--o{ TRANSACTIONS : owns
+    USERS ||--o{ SUBJECTS : owns
 ```
 
-### How migrations/seed work
-On startup, EF Core will:
-- apply migrations (if needed)
-- seed baseline users/content
+### Database Configuration
+
+The backend reads the connection string from environment variables (in order of priority):
+
+1. `DATABASE_URL` — Railway-style PostgreSQL URI (`postgres://user:pass@host:port/db`)
+2. `ConnectionStrings__DefaultConnection` — ADO.NET format
+
+**URI-to-ADO.NET Conversion:**
+The app automatically converts `postgres://` URIs to ADO.NET format:
+```
+Host=host;Port=port;Database=db;Username=user;Password=pass;SSL Mode=Require;Trust Server Certificate=true
+```
+
+If no database is configured, the app falls back to **InMemory** provider for development.
 
 ---
 
-## ▶️ Run the Project
-### Prerequisites
-- .NET SDK (8.x)
-- PostgreSQL running
+## Deployment
 
-### Commands
-From the repository root:
+### Railway (Production)
+
+The app is deployed on Railway with Docker.
+
+**`Dockerfile`:**
+```dockerfile
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+COPY . .
+RUN dotnet publish src/StudyApp.API/StudyApp.API.csproj -c Release -o /app/publish
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
+WORKDIR /app
+COPY --from=build /app/publish .
+EXPOSE 8080
+ENV ASPNETCORE_URLS=http://+:8080
+ENTRYPOINT ["dotnet", "StudyApp.API.dll"]
+```
+
+**`railway.json`:**
+```json
+{
+  "build": { "builder": "DOCKERFILE", "dockerfilePath": "Dockerfile" },
+  "deploy": { "startCommand": "", "healthcheckPath": "/" }
+}
+```
+
+**Environment Variables (Railway):**
+| Variable | Description |
+|----------|-------------|
+| `DATABASE_URL` | PostgreSQL connection URI |
+| `PORT` | Server port (auto-set by Railway) |
+
+### Local Development
 
 ```bash
+# Prerequisites
+# - .NET SDK 8.x
+# - PostgreSQL running locally
+
 dotnet run --project src/StudyApp.API/StudyApp.API.csproj --urls http://0.0.0.0:5001
 ```
 
-Swagger:
-
-```text
-http://localhost:5001/
-```
+Swagger UI: `http://localhost:5001/`
 
 ---
 
-## 🧪 Architecture Diagram
+## Architecture
+
 ```mermaid
 flowchart LR
-  A[Client (Android/Web/Postman)] -->|HTTP + JWT| B[StudyApp.API
-Controllers]
-  B --> C[StudyApp.Application
-Services + DTOs]
-  C --> D[StudyApp.Domain
-Entities + Interfaces]
-  C --> E[StudyApp.Infrastructure
-EF Core + Repositories + Security]
+  A[Android App] -->|HTTP + JWT| B[StudyApp.API]
+  B --> C[StudyApp.Application]
+  C --> D[StudyApp.Domain]
+  C --> E[StudyApp.Infrastructure]
   E -->|SQL| F[(PostgreSQL)]
+  E -->|EF Core| F
 ```
 
 ---
 
-## 🧪 Quick API Test (example)
-### 1) Login
+## Project Structure
 
-```bash
-curl -sS -X POST http://localhost:5001/api/Auth/login \
-  -H 'Content-Type: application/json' \
-  -d '{"usernameOrEmail":"student","password":"Student123!"}'
-```
-
-### 2) Call an authenticated endpoint (example)
-
-```bash
-TOKEN=<paste-token>
-curl -sS -X POST http://localhost:5001/api/Classes \
-  -H 'Content-Type: application/json' \
-  -H "Authorization: Bearer $TOKEN" \
-  -d '{"name":"Test Class","timeRange":"13:00-14:00","dayOfWeek":"Thu","type":"Lecture"}'
-```
-
----
-
-## 🧩 Project Structure
 ```text
 src/
-  StudyApp.API/           # Controllers, middleware, swagger, startup
-  StudyApp.Application/  # Business services + DTOs
-  StudyApp.Domain/       # Entities + domain interfaces
-  StudyApp.Infrastructure/ # EF Core, repositories, token/password services
+  StudyApp.API/              # Controllers, middleware, Swagger, Program.cs
+  StudyApp.Application/      # Business services + DTOs
+  StudyApp.Domain/           # Entities + domain interfaces
+  StudyApp.Infrastructure/   # EF Core, repositories, token/password services
+Dockerfile                   # Multi-stage Docker build
+railway.json                 # Railway deployment config
+.dockerignore                # Docker build exclusions
 ```
 
 ---
 
-## 📌 Useful Notes
-- CORS is enabled broadly via a permissive policy (`AllowAll`) to simplify mobile/local development.
-- Swagger is served at the app root (`RoutePrefix = string.Empty`).
+## Test Accounts
+
+| Email | Password |
+|-------|----------|
+| `omarnagi424@gmail.com` | `Student123!` |
+| `omarnagi420@gmail.com` | `Student123!` |
 
 ---
 
-## 🛠️ Contributing
-Pull requests are welcome.
+## Team
+
+| Name | Role |
+|------|------|
+| Adham Sayed | Software Engineer |
+| Omar Nagi | Software Engineer |
+| Youssef Atef | Software Engineer |
+| Omar Ahmed | Software Engineer |
+| Adham Elhadad | Software Engineer |
 
 ---
 
@@ -228,7 +318,4 @@ Pull requests are welcome.
 
 ### Built with ❤️ using .NET 8
 
-<img src="https://img.shields.io/badge/stay--curious-ff4d6d?style=for-the-badge" />
-
 </div>
-
